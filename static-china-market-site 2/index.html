@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f4d45">
+    <title>中国公司体检</title>
+    <meta name="description" content="中国市场公司体检工具：搜索公司，查看研究优先级、治理风险、现金流和来源核对状态。">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>中国公司体检</h1>
+          <p>输入公司名、代码、行业，或直接点“好 A 股观察池”，先看研究优先级、质量理由、风险和要核对的信息。</p>
+          <p class="disclaimer">仅用于学习、记录和复盘，不构成买卖建议。</p>
+        </div>
+        <div class="hero-panel" aria-label="体检摘要">
+          <div>
+            <strong id="totalCount">0</strong>
+            <span>公司样本</span>
+          </div>
+          <div>
+            <strong id="priorityCount">0</strong>
+            <span>值得继续看</span>
+          </div>
+          <div>
+            <strong id="buybackCount">0</strong>
+            <span>A 股观察池</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="公司搜索">
+        <label for="searchInput">股票名称、代码或行业</label>
+        <div class="search-row">
+          <input id="searchInput" type="search" autocomplete="off" placeholder="好的A股 / 白酒 / 家电 / 600519 / 300760">
+          <button id="clearButton" type="button">清空</button>
+        </div>
+        <div class="quick-actions" aria-label="快捷筛选">
+          <button type="button" data-query="好的A股">好 A 股观察池</button>
+          <button type="button" data-query="高分红">高分红</button>
+          <button type="button" data-query="消费">消费</button>
+          <button type="button" data-query="医疗">医疗</button>
+          <button type="button" data-query="制造业">制造业</button>
+        </div>
+        <div class="data-actions" aria-label="数据更新">
+          <button id="exportButton" type="button">导出更新数据</button>
+          <button id="clearUpdatesButton" type="button">清除本地更新</button>
+        </div>
+        <div class="helper" id="resultHint">输入后显示匹配结果</div>
+      </section>
+
+      <section class="content-grid">
+        <div class="results-panel">
+          <div class="section-head">
+            <h2>搜索结果</h2>
+            <span id="sortHint">按综合分排序</span>
+          </div>
+          <div id="results" class="results">
+            <div class="empty">
+              <strong>先搜一家公司</strong>
+              <span>这个网页不做行情推送，只帮你把研究动作收窄到“为什么看、风险在哪、原文去哪核”。</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="detail-panel" id="detailPanel">
+          <div class="empty detail-empty">
+            <strong>选择一家公司</strong>
+            <span>详情会显示体检指标、核对备注和官方资料入口。</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">链接已复制</div>
+    <script src="./app.js"></script>
+  </body>
+</html>
